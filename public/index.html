@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kudos</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- LoginForm -->
+  <main id="login-view" class="container narrow" hidden>
+    <h1>Kudos</h1>
+    <p class="muted">Sign in to celebrate your colleagues.</p>
+    <form id="login-form" class="card" novalidate>
+      <label>Email <input type="email" name="email" autocomplete="username" required></label>
+      <label>Password <input type="password" name="password" autocomplete="current-password" required></label>
+      <p class="error" id="login-error" role="alert"></p>
+      <button type="submit">Sign in</button>
+    </form>
+  </main>
+
+  <!-- Dashboard -->
+  <div id="dashboard-view" hidden>
+    <header class="topbar">
+      <div class="container row">
+        <strong>Kudos</strong>
+        <span class="spacer"></span>
+        <span id="me-name"></span>
+        <span id="me-role" class="badge" hidden>Admin</span>
+        <button id="logout" class="link">Sign out</button>
+      </div>
+    </header>
+
+    <main class="container grid">
+      <!-- KudosForm -->
+      <section class="card">
+        <h2>Give kudos</h2>
+        <form id="kudos-form" novalidate>
+          <label>Colleague
+            <select name="toUserId" id="colleague" required>
+              <option value="">Choose a colleague…</option>
+            </select>
+          </label>
+          <label>Message
+            <textarea name="message" id="message" rows="4" maxlength="500" required
+              placeholder="Thanks for…"></textarea>
+          </label>
+          <div class="row">
+            <span id="counter" class="muted">0 / 500</span>
+            <span class="spacer"></span>
+            <button type="submit">Send kudos</button>
+          </div>
+          <p class="error" id="kudos-error" role="alert"></p>
+          <p class="success" id="kudos-success" role="status"></p>
+        </form>
+      </section>
+
+      <!-- KudosFeed -->
+      <section>
+        <h2>Recent kudos</h2>
+        <ul id="feed" class="feed"></ul>
+        <p id="feed-empty" class="muted" hidden>No kudos yet. Be the first!</p>
+        <button id="load-more" class="secondary" hidden>Load more</button>
+      </section>
+
+      <!-- ModerationPanel (admins only) -->
+      <section id="moderation" class="card full" hidden>
+        <h2>Moderation</h2>
+        <p class="muted">All kudos, including hidden ones. Hiding or deleting requires a reason.</p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>From → To</th><th>Message</th><th>Status</th><th>Actions</th></tr></thead>
+            <tbody id="mod-rows"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
